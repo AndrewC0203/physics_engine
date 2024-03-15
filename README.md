@@ -1,8 +1,8 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-24ddc0f5d75046c5622901739e7c5dd533143b0c8e959d652212380cedb1ea36.svg)](https://classroom.github.com/a/OlxVcITS)
 # Project 00 For NeXT CS
-### Class Period:
-### Name0: YOUR NAME HERE
-### Name1: OTHER NAME HERE (delete this line if you are working solo)
+### Class Period: 4
+### Name0: Andrew Choi
+### Name1: Michelle Zhu
 ---
 
 This project will be completed in phases. The first phase will be to work on this document. Use makrdown formatting. For more markdown help [click here](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) or [here](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
@@ -49,6 +49,8 @@ YOUR ANSWER HERE
 ### Simulation 1: Gravity
 Describe how you will attempt to simulate orbital motion.
 
+
+
 ### Simulation 2: Spring
 Describe what your spring simulation will look like. Explain how it will be setup, and how it should behave while running.
 
@@ -69,7 +71,4 @@ Describe what your combination simulation will look like. Explain how it will be
 
 YOUR ANSWER HERE
 
-### Simulation 5: Combination
-Describe what your combined force simulation will look like. Explain how it will be setup, and how it should behave while running.
 
-YOUR ANSWER HERE
