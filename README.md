@@ -43,34 +43,34 @@ The force equals a constant, which determines the strength of the explosions. Th
   - It could require a new method, which will take an x and y and the constant/mass for the explosion and call applyForce or return a PVector with the force from the explosion
 
 - Does this force interact with other `Orbs`, or is it applied based on the environment?
-  - YOUR ANSWER HERE
+  - It affects all orbs, at varying degrees.
 
 - In order to calculate this force, do you need to perform extra intermediary calculations? If so, what?
-  - YOUR ANSWER HERE
+  - No
 
 ### Simulation 1: Gravity
 Describe how you will attempt to simulate orbital motion.
 
-
+Have a fixed orb in the center and give the moving orbs a horizontal initial velocity, so that it forms an ellipse.
 
 ### Simulation 2: Spring
 Describe what your spring simulation will look like. Explain how it will be setup, and how it should behave while running.
 
-YOUR ANSWER HERE
+A fixed orb and a string of orbs, and when you press a key either a random or selected orb will become a fixed orb.
 
 ### Simulation 3: Drag
 Describe what your drag simulation will look like. Explain how it will be setup, and how it should behave while running.
 
-YOUR ANSWER HERE
+2 sections with different drag forces and moving orbs. The up/down key will increase/decrease the drag force of the top section.
 
 ### Simulation 4: Custom force
 Describe what your Custom force simulation will look like. Explain how it will be setup, and how it should behave while running.
 
-YOUR ANSWER HERE
+Wherever the mouse is clicked, an explosion will happen. It will apply a force to all orbs, but will affect the orbs more if they are closer.
 
 ### Simulation 5: Combination
 Describe what your combination simulation will look like. Explain how it will be setup, and how it should behave while running.
 
-YOUR ANSWER HERE
+Gravity, Drag, and Custom force. Orbs will be simulating orbital motion around a fixed orb, and the explosions will affect how they orbit. Explosions will also be more powerful if there is more gravity. Drag force simulates a made-up version of a black hole, which slows down the planets in orbit.
 
 
