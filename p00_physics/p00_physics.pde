@@ -11,8 +11,11 @@ float  SPRING_K = 0.005;
 boolean moving;
 boolean earthGravity;
 boolean orbit;
+boolean drag;
+
 FixedOrb earth;
 Orb[] Planets = new Orb[5];
+Orb[] Draggie = new Orb[5];
 
 OrbList slinky;
 
@@ -21,9 +24,11 @@ void setup() {
 
   moving = true;
   earthGravity = false;
-  orbit = true;
-  
+  orbit = false;
+  drag = true;
+
   setupOrbit();
+  setupDrag();
 }//setup
 
 void draw() {
@@ -41,8 +46,16 @@ void move() {
       Planets[i].run();
     }
   }
+  if (drag) {
+    for (int i = 0; i < Draggie.length; i++) {
+      if (Draggie[i].position.y < height/4 || (Draggie[i].position.y > height/2 - height/8 && Draggie[i].position.y > height/2 - height/8 + height/4) || (Draggie[i].position.y > height - height/4)) {
+        Draggie[i].applyForce(Draggie[i].getDragForce(2.0));
+      }
+      Draggie[i].run();
+      Draggie[i].bounce();
+    }
+  }
 }
-
 
 void display() {
   if (orbit) {
@@ -51,13 +64,35 @@ void display() {
     }
     earth.display();
   }
+  if (drag) {
+    stroke(255);
+    strokeWeight(0);
+    fill(255, 255, 0);
+    rect(0, 0, width, height/4);
+    rect(0, height/2 - height/8, width, height/4);
+    rect(0, height-height/4, width, height/4);
+    for (int i = 0; i < Draggie.length; i++) {
+      stroke(0);
+      strokeWeight(1);
+      Draggie[i].display();
+    }
+  }
 }
 
 void setupOrbit() {
+  int distMult = 60;
   earth = new FixedOrb(width/2, height/2, 25, 10000);
   for (int i = 0; i < Planets.length; i++) {
-    Planets[i] = new Orb(width / 2, height / 2 - i * 75 - 75, 20, 50);
-    Planets[i].velocity.x = 5 - i;
+    Planets[i] = new Orb(width / 2, height / 2 - i * distMult - distMult, 20, 50);
+    Planets[i].velocity.x = sqrt(GRAVITY*earth.mass/(distMult+i*distMult));
+  }
+}
+
+void setupDrag() {
+  for (int i = 0; i < Draggie.length; i++) {
+    Draggie[i] = new Orb(100*(1+i), height/2, 50, 100);
+    Draggie[i].velocity.x = random(-2, 2);
+    Draggie[i].velocity.y = random(-2, 2);
   }
 }
 
@@ -67,6 +102,9 @@ void mousePressed() {
 void keyPressed() {
   if (key == '1') {
     orbit = true;
+  }
+  if (key == '2') {
+    drag = true;
   }
 }//keyPressed
 

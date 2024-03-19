@@ -45,11 +45,12 @@ class Orb {
     velocity.add(acceleration);
     position.add(velocity);
     acceleration.mult(0);
-
-    yBounce();
-    xBounce();
   }//run
 
+  void bounce() {
+    yBounce();
+    xBounce();
+  }
 
   //spring force between calling orb and other
   //spring force between calling orb and other
@@ -94,8 +95,7 @@ class Orb {
     if (position.y < size/2) {
       position.y = size/2;
       velocity.y *= -0.99;
-    }
-    else if (position.y >= (height-size/2)) {
+    } else if (position.y >= (height-size/2)) {
       position.y = height - size/2;
       velocity.y *= -0.99;
     }
@@ -105,8 +105,7 @@ class Orb {
     if (position.x < size/2) {
       position.x = size/2;
       velocity.x *= -0.99;
-    }
-    else if (position.x >= width - size/2) {
+    } else if (position.x >= width - size/2) {
       position.x = width - size/2;
       velocity.x *= -0.99;
     }
@@ -116,5 +115,4 @@ class Orb {
     float d = dist(x, y, position.x, position.y);
     return d < size/2;
   }//isSelected
-
 }//Orb
