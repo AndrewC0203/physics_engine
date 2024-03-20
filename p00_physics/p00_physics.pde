@@ -13,7 +13,8 @@ boolean earthGravity;
 boolean orbit;
 boolean drag;
 
-FixedOrb earth;
+// earth is for the gravity that pulls downward, sun is the orb that the planets orbit
+FixedOrb earth, sun;
 Orb[] Planets = new Orb[5];
 Orb[] Draggie = new Orb[5];
 
@@ -24,8 +25,10 @@ void setup() {
 
   moving = true;
   earthGravity = false;
-  orbit = false;
-  drag = true;
+  orbit = true;
+  drag = false;
+
+  earth = new FixedOrb(width/2, height * 200, 1, 20000);
 
   setupOrbit();
   setupDrag();
@@ -36,20 +39,34 @@ void draw() {
   if (moving) {
     move();
   }
+  if (earthGravity) {
+    if (drag) {
+      applyGravity(Draggie);
+    }
+  }
   display();
+  displayMode();
 }//draw
 
+void applyGravity(Orb[] orbs) {
+  for (int i = 0; i < orbs.length; i++) {
+    orbs[i].applyForce(orbs[i].getGravity(earth, GRAVITY));
+  }
+}
 void move() {
   if (orbit) {
     for (int i = 0; i < Planets.length; i++) {
-      Planets[i].applyForce(Planets[i].getGravity(earth, GRAVITY));
+      Planets[i].applyForce(Planets[i].getGravity(sun, GRAVITY));
       Planets[i].run();
     }
   }
   if (drag) {
     for (int i = 0; i < Draggie.length; i++) {
-      if (Draggie[i].position.y < height/4 || (Draggie[i].position.y > height/2 - height/8 && Draggie[i].position.y > height/2 - height/8 + height/4) || (Draggie[i].position.y > height - height/4)) {
+      if (Draggie[i].position.y < height/4 || (Draggie[i].position.y > height/2 - height/8 && Draggie[i].position.y < height/2 + height/8)) {
         Draggie[i].applyForce(Draggie[i].getDragForce(2.0));
+      }
+      if (Draggie[i].position.y > height - height/4) {
+        Draggie[i].applyForce(Draggie[i].getDragForce(-2.0));
       }
       Draggie[i].run();
       Draggie[i].bounce();
@@ -62,7 +79,7 @@ void display() {
     for (int i = 0; i < Planets.length; i++) {
       Planets[i].display();
     }
-    earth.display();
+    sun.display();
   }
   if (drag) {
     stroke(255);
@@ -70,6 +87,7 @@ void display() {
     fill(255, 255, 0);
     rect(0, 0, width, height/4);
     rect(0, height/2 - height/8, width, height/4);
+    fill(0, 255, 0);
     rect(0, height-height/4, width, height/4);
     for (int i = 0; i < Draggie.length; i++) {
       stroke(0);
@@ -81,10 +99,10 @@ void display() {
 
 void setupOrbit() {
   int distMult = 60;
-  earth = new FixedOrb(width/2, height/2, 25, 10000);
+  sun = new FixedOrb(width/2, height/2, 25, 10000);
   for (int i = 0; i < Planets.length; i++) {
     Planets[i] = new Orb(width / 2, height / 2 - i * distMult - distMult, 20, 50);
-    Planets[i].velocity.x = sqrt(GRAVITY*earth.mass/(distMult+i*distMult));
+    Planets[i].velocity.x = sqrt(GRAVITY*sun.mass/(distMult+i*distMult));
   }
 }
 
@@ -100,33 +118,47 @@ void mousePressed() {
 }//mousePressed
 
 void keyPressed() {
+  if (key == 'g') {
+    earthGravity = !earthGravity;
+  }
+  if (key == ' ') {
+    moving = !moving; 
+  }
   if (key == '1') {
     orbit = true;
+    drag = false;
   }
   if (key == '2') {
     drag = true;
+    orbit = false;
   }
 }//keyPressed
 
 
 
-/*void displayMode() {
- //initial setup
- color c;
- textAlign(LEFT, TOP);
- textSize(15);
- noStroke();
- //red or green boxes
- c = moving ? color(0, 255, 0) : color(255, 0, 0);
- fill(c);
- rect(0, 0, 53, 20);
- c = earthGravity ? color(0, 255, 0) : color(255, 0, 0);
- fill(c);
- rect(60, 0, 101, 20);
- 
- stroke(0);
- fill(0);
- text("MOVING", 1, 3);
- text("EARTH GRAVITY", 61, 3);
- 
- }//displayMode*/
+void displayMode() {
+  //initial setup
+  color c;
+  textAlign(LEFT, TOP);
+  textSize(15);
+  noStroke();
+  //red or green boxes
+  c = moving ? color(0, 255, 0) : color(255, 0, 0);
+  fill(c);
+  rect(0, 0, 53, 20);
+  c = earthGravity ? color(0, 255, 0) : color(255, 0, 0);
+  fill(c);
+  rect(60, 0, 101, 20);
+  c = orbit ? color(0,255,0) : color(255,0,0);
+  fill(c);
+  rect(168, 0, 40, 20);
+  c = drag ? color(0,255,0) : color(255,0,0);
+  fill(c);
+  rect(215, 0, 40, 20);
+  stroke(0);
+  fill(0);
+  text("MOVING", 1, 3);
+  text("EARTH GRAVITY", 61, 3);
+  text("ORBIT", 169, 3);
+  text("DRAG", 216, 3);
+}//displayMode*/
