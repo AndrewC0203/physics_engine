@@ -19,11 +19,14 @@ class OrbList {
       front.next = null;
     }
     for (; n > 0; n--) {
-      OrbNode add = new OrbNode();
-      addFront(add);
+      int x = n  * SPRING_LENGTH - SPRING_LENGTH / 2;
+      int y = height / 2;
+      if(9 % n == 0) {
+        addFront(new FixedOrb(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS)))); 
+      } else {
+        addFront(new OrbNode(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS))));
       if (ordered) {
-        add.position.x = n  * SPRING_LENGTH - SPRING_LENGTH / 2;
-        add.position.y = height / 2;
+        
       }
     }
   }//populate

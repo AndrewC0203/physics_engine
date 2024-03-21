@@ -14,6 +14,10 @@ class OrbNode extends Orb {
     next = n;
     previous = p;
   }//constructor
+  
+  OrbNode (int x, int y, int s, float m) {
+    super(x, y, s, m);
+  }
 
   OrbNode(OrbNode n, OrbNode p) {
     super();

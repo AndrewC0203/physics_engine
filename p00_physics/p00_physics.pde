@@ -1,24 +1,24 @@
-int NUM_ORBS = 8;
 int MIN_SIZE = 10;
 int MAX_SIZE = 60;
 float MIN_MASS = 10;
 float MAX_MASS = 100;
 float GRAVITY = 1;
 
-int SPRING_LENGTH = 75;
+int SPRING_LENGTH = 60;
 float  SPRING_K = 0.005;
 
 boolean moving;
 boolean earthGravity;
 boolean orbit;
 boolean drag;
+boolean spring;
 
 // earth is for the gravity that pulls downward, sun is the orb that the planets orbit
 FixedOrb earth, sun;
 Orb[] Planets = new Orb[5];
-Orb[] Draggie = new Orb[5];
+Orb[] Draggie = new Orb[5]; 
 
-OrbList slinky;
+OrbList slinky = new OrbList();
 
 void setup() {
   size(600, 600);
@@ -32,6 +32,7 @@ void setup() {
 
   setupOrbit();
   setupDrag();
+  setupSpring();
 }//setup
 
 void draw() {
@@ -62,11 +63,14 @@ void move() {
   }
   if (drag) {
     for (int i = 0; i < Draggie.length; i++) {
-      if (Draggie[i].position.y < height/4 || (Draggie[i].position.y > height/2 - height/8 && Draggie[i].position.y < height/2 + height/8)) {
+      if (Draggie[i].position.y < height/4) {
+        Draggie[i].applyForce(Draggie[i].getDragForce(3.0));
+      }
+      if (Draggie[i].position.y > height/2 - height/8 && Draggie[i].position.y < height/2 + height/8) {
         Draggie[i].applyForce(Draggie[i].getDragForce(2.0));
       }
       if (Draggie[i].position.y > height - height/4) {
-        Draggie[i].applyForce(Draggie[i].getDragForce(-2.0));
+        Draggie[i].applyForce(Draggie[i].getDragForce(-1.5));
       }
       Draggie[i].run();
       Draggie[i].bounce();
@@ -84,8 +88,9 @@ void display() {
   if (drag) {
     stroke(255);
     strokeWeight(0);
-    fill(255, 255, 0);
+    fill(255, 0, 255);
     rect(0, 0, width, height/4);
+    fill(0,255,255);
     rect(0, height/2 - height/8, width, height/4);
     fill(0, 255, 0);
     rect(0, height-height/4, width, height/4);
@@ -94,6 +99,9 @@ void display() {
       strokeWeight(1);
       Draggie[i].display();
     }
+  }
+  if (spring) {
+    slinky.display(); 
   }
 }
 
@@ -114,6 +122,10 @@ void setupDrag() {
   }
 }
 
+void setupSpring() {
+   slinky.populate(10, true);
+}
+
 void mousePressed() {
 }//mousePressed
 
@@ -125,14 +137,24 @@ void keyPressed() {
     moving = !moving; 
   }
   if (key == '1') {
+    reset();
     orbit = true;
-    drag = false;
   }
   if (key == '2') {
+    reset();
+    spring = true; 
+  }
+  if (key == '3') {
+    reset();
     drag = true;
-    orbit = false;
   }
 }//keyPressed
+
+void reset() {
+  drag = false;
+  orbit = false;
+  spring = false;
+}
 
 
 
