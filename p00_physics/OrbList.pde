@@ -14,7 +14,7 @@ class OrbList {
     }
   }//addFront
 
-  void populate(int n, boolean ordered) {
+  void populate(int n) {
     if (front != null) {
       front.next = null;
     }
@@ -25,8 +25,6 @@ class OrbList {
         addFront(new FixedOrb(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS)))); 
       } else {
         addFront(new OrbNode(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS))));
-      if (ordered) {
-        
       }
     }
   }//populate

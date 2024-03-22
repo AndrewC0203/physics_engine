@@ -44,6 +44,9 @@ void draw() {
     if (drag) {
       applyGravity(Draggie);
     }
+    if(spring) {
+      slinky.applyGravity(earth, GRAVITY);
+    }
   }
   display();
   displayMode();
@@ -75,6 +78,10 @@ void move() {
       Draggie[i].run();
       Draggie[i].bounce();
     }
+  }
+  if(spring) {
+    slinky.applySprings(SPRING_LENGTH, SPRING_K);
+    slinky.run(); 
   }
 }
 
@@ -123,7 +130,7 @@ void setupDrag() {
 }
 
 void setupSpring() {
-   slinky.populate(10, true);
+   slinky.populate(10);
 }
 
 void mousePressed() {
