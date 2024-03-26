@@ -81,6 +81,7 @@ void move() {
   }
   if(spring) {
     slinky.applySprings(SPRING_LENGTH, SPRING_K);
+    slinky.bounce();
     slinky.run(); 
   }
 }
@@ -134,6 +135,11 @@ void setupSpring() {
 }
 
 void mousePressed() {
+  OrbNode o = slinky.getSelected(mouseX, mouseY);
+  if(o != null) {
+    println("s");
+    slinky.switchOrb(o); 
+  }
 }//mousePressed
 
 void keyPressed() {
@@ -181,13 +187,17 @@ void displayMode() {
   c = orbit ? color(0,255,0) : color(255,0,0);
   fill(c);
   rect(168, 0, 40, 20);
+  c = spring ? color(0,255,0) : color(255,0,0);
+  fill(c);
+  rect(215, 0, 50, 20);
   c = drag ? color(0,255,0) : color(255,0,0);
   fill(c);
-  rect(215, 0, 40, 20);
+  rect(272, 0, 40, 20);
   stroke(0);
   fill(0);
   text("MOVING", 1, 3);
   text("EARTH GRAVITY", 61, 3);
   text("ORBIT", 169, 3);
-  text("DRAG", 216, 3);
+  text("SPRING", 216, 3);
+  text("DRAG", 273, 3);
 }//displayMode*/

@@ -2,6 +2,8 @@ class OrbNode extends Orb {
 
   OrbNode next;
   OrbNode previous;
+  
+  boolean OrbNode = true;
 
   OrbNode() {
     super();

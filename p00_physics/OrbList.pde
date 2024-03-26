@@ -18,11 +18,12 @@ class OrbList {
     if (front != null) {
       front.next = null;
     }
-    for (; n > 0; n--) {
-      int x = n  * SPRING_LENGTH - SPRING_LENGTH / 2;
+    for (int i = 0; i < n; i++) {
+      int x = (i + 1)  * SPRING_LENGTH - SPRING_LENGTH / 2;
       int y = height / 2;
-      if(9 % n == 0) {
-        addFront(new FixedOrb(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS)))); 
+      if(i % 9 == 0) {
+        addFront(new FixedOrb(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS))));
+        println(i, "added");
       } else {
         addFront(new OrbNode(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS))));
       }
@@ -52,11 +53,21 @@ class OrbList {
       o = o.next;
     }
   }//applySprings
+  
+  void bounce() {
+    OrbNode o = front;
+    while(o != null) {
+      o.bounce();
+      o = o.next;
+    }
+  }
 
   void run() {
     OrbNode o = front;
     while(o != null) {
-      o.run();
+      if(o.OrbNode) {
+        o.run();
+      }
       o = o.next;
     }
   }//applySprings
@@ -93,6 +104,17 @@ class OrbList {
         }
         test = test.next;
       }
+    }
+  }
+  
+  void switchOrb(OrbNode swap) {
+    OrbNode o = front;
+    while(o != null) {
+      if(o == swap) {
+         swap.OrbNode = !swap.OrbNode;
+         break;
+      }
+      o = o.next;
     }
   }
 }//OrbList
