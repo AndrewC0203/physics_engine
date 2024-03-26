@@ -136,9 +136,8 @@ void setupSpring() {
 
 void mousePressed() {
   OrbNode o = slinky.getSelected(mouseX, mouseY);
-  if(o != null) {
-    println("s");
-    slinky.switchOrb(o); 
+  if(o != null) { 
+    slinky.switchOrb(o);
   }
 }//mousePressed
 

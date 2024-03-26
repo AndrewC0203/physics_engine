@@ -22,8 +22,7 @@ class OrbList {
       int x = (i + 1)  * SPRING_LENGTH - SPRING_LENGTH / 2;
       int y = height / 2;
       if(i % 9 == 0) {
-        addFront(new FixedOrb(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS))));
-        println(i, "added");
+        addFront(new FixedOrb(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS)))); 
       } else {
         addFront(new OrbNode(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS))));
       }
@@ -65,7 +64,9 @@ class OrbList {
   void run() {
     OrbNode o = front;
     while(o != null) {
-      if(o.OrbNode) {
+      if(!o.OrbNode) {
+        o.acceleration.mult(0);
+      } else {
         o.run();
       }
       o = o.next;
