@@ -12,27 +12,24 @@ boolean earthGravity;
 boolean orbit;
 boolean drag;
 boolean spring;
+boolean bomb;
 
 // earth is for the gravity that pulls downward, sun is the orb that the planets orbit
 FixedOrb earth, sun;
 Orb[] Planets = new Orb[5];
-Orb[] Draggie = new Orb[5]; 
+Orb[] Draggie = new Orb[5];
 
 OrbList slinky = new OrbList();
+
+ArrayList<Orb> bombies = new ArrayList<Orb>();
 
 void setup() {
   size(600, 600);
 
-  moving = true;
-  earthGravity = false;
-  orbit = true;
-  drag = false;
-
   earth = new FixedOrb(width/2, height * 200, 1, 20000);
 
-  setupOrbit();
-  setupDrag();
-  setupSpring();
+  reset();
+  orbit = true;
 }//setup
 
 void draw() {
@@ -44,8 +41,13 @@ void draw() {
     if (drag) {
       applyGravity(Draggie);
     }
-    if(spring) {
+    if (spring) {
       slinky.applyGravity(earth, GRAVITY);
+    }
+    if (bomb) {
+      for (Orb o : bombies) {
+        o.applyForce(o.getGravity(earth, GRAVITY));
+      }
     }
   }
   display();
@@ -79,10 +81,10 @@ void move() {
       Draggie[i].bounce();
     }
   }
-  if(spring) {
+  if (spring) {
     slinky.applySprings(SPRING_LENGTH, SPRING_K);
     slinky.bounce();
-    slinky.run(); 
+    slinky.run();
   }
 }
 
@@ -98,7 +100,7 @@ void display() {
     strokeWeight(0);
     fill(255, 0, 255);
     rect(0, 0, width, height/4);
-    fill(0,255,255);
+    fill(0, 255, 255);
     rect(0, height/2 - height/8, width, height/4);
     fill(0, 255, 0);
     rect(0, height-height/4, width, height/4);
@@ -109,15 +111,23 @@ void display() {
     }
   }
   if (spring) {
-    slinky.display(); 
+    slinky.display();
+  }
+  if (bomb) {
+    for (Orb o : bombies) {
+      o.run();
+      o.bounce();
+      o.display();
+    }
   }
 }
 
 void setupOrbit() {
-  int distMult = 60;
+  int distMult = 50;
   sun = new FixedOrb(width/2, height/2, 25, 10000);
   for (int i = 0; i < Planets.length; i++) {
-    Planets[i] = new Orb(width / 2, height / 2 - i * distMult - distMult, 20, 50);
+    int mass = int(random(20, 40));
+    Planets[i] = new Orb(width / 2, height / 2 - i * distMult - distMult, mass, mass * 2);
     Planets[i].velocity.x = sqrt(GRAVITY*sun.mass/(distMult+i*distMult));
   }
 }
@@ -131,12 +141,20 @@ void setupDrag() {
 }
 
 void setupSpring() {
-   slinky.populate(10);
+  slinky.populate(10);
+}
+
+void setupBomb() {
+  bombies = new ArrayList<Orb>();
+  for (int i = 0; i < 20; i++) {
+    int size = int(random(10, 50));
+    bombies.add(new Orb(int(random(width - size)) + size, int(random(height - size)) + size, size, size));
+  }
 }
 
 void mousePressed() {
   OrbNode o = slinky.getSelected(mouseX, mouseY);
-  if(o != null) { 
+  if (o != null) {
     slinky.switchOrb(o);
   }
 }//mousePressed
@@ -146,7 +164,7 @@ void keyPressed() {
     earthGravity = !earthGravity;
   }
   if (key == ' ') {
-    moving = !moving; 
+    moving = !moving;
   }
   if (key == '1') {
     reset();
@@ -154,18 +172,28 @@ void keyPressed() {
   }
   if (key == '2') {
     reset();
-    spring = true; 
+    spring = true;
   }
   if (key == '3') {
     reset();
     drag = true;
   }
+  if (key == '4') {
+    reset();
+    bomb = true;
+  }
 }//keyPressed
 
 void reset() {
+  setupOrbit();
+  setupSpring();
+  setupDrag();
+  setupBomb();
+  moving = false;
   drag = false;
   orbit = false;
   spring = false;
+  bomb = false;
 }
 
 
@@ -183,15 +211,18 @@ void displayMode() {
   c = earthGravity ? color(0, 255, 0) : color(255, 0, 0);
   fill(c);
   rect(60, 0, 101, 20);
-  c = orbit ? color(0,255,0) : color(255,0,0);
+  c = orbit ? color(0, 255, 0) : color(255, 0, 0);
   fill(c);
   rect(168, 0, 40, 20);
-  c = spring ? color(0,255,0) : color(255,0,0);
+  c = spring ? color(0, 255, 0) : color(255, 0, 0);
   fill(c);
   rect(215, 0, 50, 20);
-  c = drag ? color(0,255,0) : color(255,0,0);
+  c = drag ? color(0, 255, 0) : color(255, 0, 0);
   fill(c);
   rect(272, 0, 40, 20);
+  c = bomb ? color(0, 255, 0) : color(255, 0, 0);
+  fill(c);
+  rect(319, 0, 40, 20);
   stroke(0);
   fill(0);
   text("MOVING", 1, 3);
@@ -199,4 +230,5 @@ void displayMode() {
   text("ORBIT", 169, 3);
   text("SPRING", 216, 3);
   text("DRAG", 273, 3);
+  text("BOMB", 320, 3);
 }//displayMode*/
