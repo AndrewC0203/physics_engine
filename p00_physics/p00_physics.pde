@@ -13,6 +13,7 @@ boolean orbit;
 boolean drag;
 boolean spring;
 boolean bomb;
+boolean combined;
 
 PImage bombImage;
 
@@ -20,6 +21,7 @@ PImage bombImage;
 FixedOrb earth, sun;
 Orb[] Planets = new Orb[5];
 Orb[] Draggie = new Orb[5];
+
 
 OrbList slinky = new OrbList();
 
@@ -64,6 +66,7 @@ void applyGravity(Orb[] orbs) {
     orbs[i].applyForce(orbs[i].getGravity(earth, GRAVITY));
   }
 }
+
 void move() {
   if (orbit) {
     for (int i = 0; i < Planets.length; i++) {
@@ -99,6 +102,20 @@ void move() {
     }
     explodeAnimation();
   }
+  if (combined) {
+    for (int i = 0; i < Planets.length; i++) {
+      float dist1 = dist(width/4, height/4, Planets[i].position.x, Planets[i].position.y);
+      float dist2 = dist(width*3/4, height/4, Planets[i].position.x, Planets[i].position.y);
+      float dist3 = dist(width/4, height*3/4, Planets[i].position.x, Planets[i].position.y);
+      float dist4 = dist(width*3/4, height*3/4, Planets[i].position.x, Planets[i].position.y);
+      Planets[i].applyForce(Planets[i].getGravity(sun, GRAVITY));
+      if (dist1<=25 || dist2<=25 || dist3<=25 || dist4<=25) {
+        PVector dragForce = Planets[i].getDragForce(5.0);
+        Planets[i].velocity.add(dragForce.mult(0.01));
+      }
+      Planets[i].run();
+    }
+  }
 }
 
 void display() {
@@ -132,6 +149,18 @@ void display() {
       o.display();
     }
   }
+  if (combined) {
+    for (int i = 0; i < Planets.length; i++) {
+      Planets[i].display();
+    }
+    fill(255, 0, 0);
+    sun.display();
+    fill(0);
+    circle(width/4, height/4, 50);
+    circle(width*3/4, height/4, 50);
+    circle(width/4, height*3/4, 50);
+    circle(width*3/4, height*3/4, 50);
+  }
 }
 
 void setupOrbit() {
@@ -162,6 +191,10 @@ void setupBomb() {
     int size = int(random(10, 50));
     bombies.add(new Orb(int(random(width - size)) + size, int(random(height - size)) + size, size, size));
   }
+}
+
+void setupCombined() {
+  setupOrbit();
 }
 
 void mousePressed() {
@@ -209,6 +242,10 @@ void keyPressed() {
     reset();
     bomb = true;
   }
+  if (key == '5') {
+    reset();
+    combined = true;
+  }
 }//keyPressed
 
 void reset() {
@@ -216,14 +253,14 @@ void reset() {
   setupSpring();
   setupDrag();
   setupBomb();
+  setupCombined();
   moving = false;
   drag = false;
   orbit = false;
   spring = false;
   bomb = false;
+  combined = false;
 }
-
-
 
 void displayMode() {
   //initial setup
@@ -250,6 +287,9 @@ void displayMode() {
   c = bomb ? color(0, 255, 0) : color(255, 0, 0);
   fill(c);
   rect(319, 0, 40, 20);
+  c = combined ? color(0, 255, 0) : color(255, 0, 0);
+  fill(c);
+  rect(366, 0, 70, 20);
   stroke(0);
   fill(0);
   text("MOVING", 1, 3);
@@ -258,4 +298,5 @@ void displayMode() {
   text("SPRING", 216, 3);
   text("DRAG", 273, 3);
   text("BOMB", 320, 3);
+  text("COMBINED", 366, 3);
 }//displayMode*/

@@ -2,7 +2,7 @@ class OrbNode extends Orb {
 
   OrbNode next;
   OrbNode previous;
-  
+
   boolean OrbNode = true;
 
   OrbNode() {
@@ -16,7 +16,7 @@ class OrbNode extends Orb {
     next = n;
     previous = p;
   }//constructor
-  
+
   OrbNode (int x, int y, int s, float m) {
     super(x, y, s, m);
   }
@@ -43,17 +43,14 @@ class OrbNode extends Orb {
       float d = this.position.dist(next.position);
       if (d < SPRING_LENGTH) {
         stroke(0, 255, 0);
-      }
-      else if (d > SPRING_LENGTH) {
+      } else if (d > SPRING_LENGTH) {
         stroke(255, 0, 0);
-      }
-      else {
+      } else {
         stroke(0);
       }
       line(this.position.x, this.position.y, next.position.x, next.position.y);
-    }//spring line
+    }
     stroke(0);
     super.display();
   }//display();
-
 }// OrbNode
