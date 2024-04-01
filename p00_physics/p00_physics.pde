@@ -48,7 +48,7 @@ void draw() {
       applyGravity(Draggie);
     }
     if (spring) {
-      //slinky.applyGravity(earth, GRAVITY);
+      slinky.applyGravity(earth, GRAVITY);
     }
     if (bomb) {
       for (Orb o : bombies) {
@@ -298,4 +298,4 @@ void displayMode() {
   text("DRAG", 273, 3);
   text("BOMB", 320, 3);
   text("COMBINED", 366, 3);
-}//displayMode*/
+}//displayMode
