@@ -24,7 +24,7 @@ class Exploders {
     }
     time -= .1;
     size-= .25;
-    col+= 2;
+    col+= 3;
   }
   
   boolean isDone() {
