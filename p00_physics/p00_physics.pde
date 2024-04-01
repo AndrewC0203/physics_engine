@@ -14,6 +14,8 @@ boolean drag;
 boolean spring;
 boolean bomb;
 
+PImage bombImage;
+
 // earth is for the gravity that pulls downward, sun is the orb that the planets orbit
 FixedOrb earth, sun;
 Orb[] Planets = new Orb[5];
@@ -22,11 +24,14 @@ Orb[] Draggie = new Orb[5];
 OrbList slinky = new OrbList();
 
 ArrayList<Orb> bombies = new ArrayList<Orb>();
+ArrayList<Exploders> explode = new ArrayList<Exploders>();
 
 void setup() {
   size(600, 600);
 
   earth = new FixedOrb(width/2, height * 200, 1, 20000);
+
+  bombImage = loadImage("bomb.png");
 
   reset();
   orbit = true;
@@ -86,6 +91,14 @@ void move() {
     slinky.bounce();
     slinky.run();
   }
+  if (bomb) {
+    for (Orb o : bombies) {
+      o.run();
+      o.bounce();
+      o.applyForce(o.getDragForce(.25));
+    }
+    explodeAnimation();
+  }
 }
 
 void display() {
@@ -114,9 +127,8 @@ void display() {
     slinky.display();
   }
   if (bomb) {
+    image(bombImage, mouseX, mouseY, 50, 50);
     for (Orb o : bombies) {
-      o.run();
-      o.bounce();
       o.display();
     }
   }
@@ -153,11 +165,26 @@ void setupBomb() {
 }
 
 void mousePressed() {
-  OrbNode o = slinky.getSelected(mouseX, mouseY);
-  if (o != null) {
-    slinky.switchOrb(o);
+  if (spring) {
+    OrbNode o = slinky.getSelected(mouseX, mouseY);
+    if (o != null) {
+      slinky.switchOrb(o);
+    }
+  }
+  if (bomb && moving) {
+    Bomb b = new Bomb(mouseX, mouseY);
+    b.explode(bombies);
+    explode.add(new Exploders(mouseX, mouseY));
   }
 }//mousePressed
+
+void explodeAnimation() {
+  for (Exploders e : explode) {
+    if (!e.isDone()) {
+      e.run();
+    }
+  }
+}
 
 void keyPressed() {
   if (key == 'g') {
