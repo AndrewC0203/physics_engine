@@ -5,7 +5,7 @@ float MAX_MASS = 100;
 float GRAVITY = 1;
 
 int SPRING_LENGTH = 60;
-float  SPRING_K = 0.005;
+float SPRING_K = 0.005;
 
 boolean moving;
 boolean earthGravity;
@@ -48,7 +48,7 @@ void draw() {
       applyGravity(Draggie);
     }
     if (spring) {
-      slinky.applyGravity(earth, GRAVITY);
+      //slinky.applyGravity(earth, GRAVITY);
     }
     if (bomb) {
       for (Orb o : bombies) {
@@ -175,8 +175,8 @@ void setupOrbit() {
 void setupDrag() {
   for (int i = 0; i < Draggie.length; i++) {
     Draggie[i] = new Orb(100*(1+i), height/2, 50, 100);
-    Draggie[i].velocity.x = random(-2, 2);
-    Draggie[i].velocity.y = random(-2, 2);
+    Draggie[i].velocity.x = random(1, 5);
+    Draggie[i].velocity.y = random(1, 5);
   }
 }
 
