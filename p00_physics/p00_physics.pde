@@ -22,7 +22,6 @@ FixedOrb earth, sun;
 Orb[] Planets = new Orb[5];
 Orb[] Draggie = new Orb[5];
 
-
 OrbList slinky = new OrbList();
 
 ArrayList<Orb> bombies = new ArrayList<Orb>();
