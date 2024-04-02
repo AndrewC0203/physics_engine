@@ -9,24 +9,26 @@ float SPRING_K = 0.005;
 
 boolean moving;
 boolean earthGravity;
+boolean bounce;
 boolean orbit;
 boolean drag;
 boolean spring;
 boolean bomb;
-boolean combined;
+boolean chaos;
 
 PImage bombImage;
 
 // earth is for the gravity that pulls downward, sun is the orb that the planets orbit
-FixedOrb earth, sun;
+FixedOrb earth, sun, chaosPlanet;
 Orb[] Planets = new Orb[5];
 Orb[] Draggie = new Orb[5];
-PVector[] BlackHoles = new PVector[4];
+Orb[] CPlanets = new Orb[5];
 
 OrbList slinky = new OrbList();
 
 ArrayList<Orb> bombies = new ArrayList<Orb>();
 ArrayList<Exploders> explode = new ArrayList<Exploders>();
+ArrayList<PVector> BlackHoles = new ArrayList<PVector>();
 
 void setup() {
   size(600, 600);
@@ -68,13 +70,15 @@ void reset() {
   setupSpring();
   setupDrag();
   setupBomb();
-  setupCombined();
+  setupchaos();
   moving = false;
+  earthGravity = false;
+  bounce = false;
   drag = false;
   orbit = false;
   spring = false;
   bomb = false;
-  combined = false;
+  chaos = false;
 }
 
 void setupOrbit() {
@@ -102,16 +106,24 @@ void setupSpring() {
 void setupBomb() {
   bombies = new ArrayList<Orb>();
   for (int i = 0; i < 20; i++) {
-    int size = int(random(10, 50));
+    int size = int(random(20, 30));
     bombies.add(new Orb(int(random(width - size)) + size, int(random(height - size)) + size, size, size));
   }
 }
 
-void setupCombined() {
-  BlackHoles[0] = new PVector(width/4, height/4);
-  BlackHoles[1] = new PVector(width*3/4, height/4);
-  BlackHoles[2] = new PVector(width/4, height*3/4);
-  BlackHoles[3] = new PVector(width*3/4, height*3/4);
+void setupchaos() {
+  chaosPlanet = new FixedOrb(width/2, height/2, 25, 1000);
+  int distMult = 50;
+  for (int i = 0; i < CPlanets.length; i++) {
+    int mass = int(random(20, 40));
+    CPlanets[i] = new Orb(width / 2, height / 2 - i * distMult - distMult, mass, mass * 2);
+    CPlanets[i].velocity.x = sqrt(GRAVITY*chaosPlanet.mass/(distMult+i*distMult));
+  }
+  BlackHoles = new ArrayList<PVector>();
+  BlackHoles.add(new PVector(width/4, height/4));
+  BlackHoles.add(new PVector(width*3/4, height/4));
+  BlackHoles.add(new PVector(width/4, height*3/4));
+  BlackHoles.add(new PVector(width*3/4, height*3/4));
   setupOrbit();
 }
 
@@ -142,42 +154,46 @@ void move() {
         Draggie[i].applyForce(Draggie[i].getDragForce(-1.5));
       }
       Draggie[i].run();
-      Draggie[i].bounce();
+      if(bounce) {
+        Draggie[i].bounce();
+      }
     }
   }
   if (spring) {
     slinky.applySprings(SPRING_LENGTH, SPRING_K);
-    slinky.bounce();
+    if(bounce) {
+      slinky.bounce();
+    }
     slinky.run();
   }
   if (bomb) {
     for (Orb o : bombies) {
       o.run();
-      o.bounce();
+      if(bounce) {
+        o.bounce();
+      }
       o.applyForce(o.getDragForce(.25));
     }
     explodeAnimation();
   }
-  if (combined) {
-    for (int i = 0; i < Planets.length; i++) {
-      float dist1 = dist(width/4, height/4, Planets[i].position.x, Planets[i].position.y);
-      float dist2 = dist(width*3/4, height/4, Planets[i].position.x, Planets[i].position.y);
-      float dist3 = dist(width/4, height*3/4, Planets[i].position.x, Planets[i].position.y);
-      float dist4 = dist(width*3/4, height*3/4, Planets[i].position.x, Planets[i].position.y);
-      Planets[i].applyForce(Planets[i].getGravity(sun, GRAVITY));
-      if (dist1<=25 || dist2<=25 || dist3<=25 || dist4<=25) {
-        PVector dragForce = Planets[i].getDragForce(5.0);
-        Planets[i].velocity.add(dragForce.mult(0.01));
-      }
-      for (int b = 0; b < BlackHoles.length; b++) {
+  if (chaos) {
+    for (int i = 0; i < CPlanets.length; i++) {
+      for (int b = 0; b < BlackHoles.size(); b++) {
         if (frameCount % 10 == 0) {
-          BlackHoles[b].add(new PVector(random(-2, 2), random(-2, 2)));
+          BlackHoles.get(b).add(new PVector(random(-2, 2), random(-2, 2)));
         }
-        float dist = PVector.dist(BlackHoles[b], Planets[i].position);
+        float dist = PVector.dist(BlackHoles.get(b), CPlanets[i].position);
+        if (dist <= 25 + Planets[i].size) {
+          CPlanets[i].applyForce(CPlanets[i].getDragForce(abs((50 - dist) / 20)));
+        }
       }
-
-      Planets[i].run();
+      CPlanets[i].applyForce(CPlanets[i].getGravity(chaosPlanet, GRAVITY));
+      if(bounce) {
+        CPlanets[i].bounce();
+      }
+      CPlanets[i].run();
     }
+    explodeAnimation();
   }
 }
 
@@ -207,17 +223,18 @@ void display() {
     slinky.display();
   }
   if (bomb) {
-    image(bombImage, mouseX, mouseY, 50, 50);
+    image(bombImage, mouseX - 25, mouseY - 25, 50, 50);
     for (Orb o : bombies) {
       o.display();
     }
   }
-  if (combined) {
-    for (int i = 0; i < Planets.length; i++) {
-      Planets[i].display();
+  if (chaos) {
+    image(bombImage, mouseX - 25, mouseY - 25, 50, 50);
+    for (int i = 0; i < CPlanets.length; i++) {
+      CPlanets[i].display();
     }
     fill(255, 0, 0);
-    sun.display();
+    chaosPlanet.display();
     fill(0);
     for (PVector b : BlackHoles) {
       circle(b.x, b.y, 50);
@@ -235,9 +252,16 @@ void mousePressed() {
     }
   }
   if (bomb && moving) {
-    Bomb b = new Bomb(mouseX, mouseY);
-    b.explode(bombies);
+    for(Orb b: bombies) {
+      b.applyForce(b.getBombForce(mouseX, mouseY, 1000000)); 
+    }
     explode.add(new Exploders(mouseX, mouseY));
+  }
+  if (chaos && moving) {
+    for(Orb b: CPlanets) {
+      b.applyForce(b.getBombForce(mouseX, mouseY, 1000000)); 
+    }
+    explode.add(new Exploders(mouseX, mouseY)); 
   }
 }//mousePressed
 
@@ -256,6 +280,9 @@ void keyPressed() {
   if (key == ' ') {
     moving = !moving;
   }
+  if (key == 'b') {
+    bounce = !bounce; 
+  }
   if (key == '1') {
     reset();
     orbit = true;
@@ -266,15 +293,27 @@ void keyPressed() {
   }
   if (key == '3') {
     reset();
+    earthGravity = true;
+    bounce = true;
     drag = true;
   }
   if (key == '4') {
     reset();
+    bounce = true;
     bomb = true;
   }
   if (key == '5') {
     reset();
-    combined = true;
+    bounce = true;
+    chaos = true;
+  }
+  if (key == '=') {
+    BlackHoles.add(new PVector(random(width - 50) + 25, random(height - 50) + 25));
+  }
+  if (key == '-') {
+    if(BlackHoles.size() > 0) {
+      BlackHoles.remove(BlackHoles.size() - 1); 
+    }
   }
 }//keyPressed
 
@@ -293,28 +332,32 @@ void displayMode() {
   c = earthGravity ? color(0, 255, 0) : color(255, 0, 0);
   fill(c);
   rect(60, 0, 101, 20);
+  c = bounce ? color(0, 255, 0) : color(255, 0, 0);
+  fill(c);
+  rect(168, 0, 60, 20);
   c = orbit ? color(0, 255, 0) : color(255, 0, 0);
   fill(c);
-  rect(168, 0, 40, 20);
+  rect(235, 0, 40, 20);
   c = spring ? color(0, 255, 0) : color(255, 0, 0);
   fill(c);
-  rect(215, 0, 50, 20);
+  rect(282, 0, 50, 20);
   c = drag ? color(0, 255, 0) : color(255, 0, 0);
   fill(c);
-  rect(272, 0, 40, 20);
+  rect(339, 0, 40, 20);
   c = bomb ? color(0, 255, 0) : color(255, 0, 0);
   fill(c);
-  rect(319, 0, 40, 20);
-  c = combined ? color(0, 255, 0) : color(255, 0, 0);
+  rect(386, 0, 40, 20);
+  c = chaos ? color(0, 255, 0) : color(255, 0, 0);
   fill(c);
-  rect(366, 0, 70, 20);
+  rect(433, 0, 45, 20);
   stroke(0);
   fill(0);
   text("MOVING", 1, 3);
-  text("EARTH GRAVITY", 61, 3);
-  text("ORBIT", 169, 3);
-  text("SPRING", 216, 3);
-  text("DRAG", 273, 3);
-  text("BOMB", 320, 3);
-  text("COMBINED", 366, 3);
+  text("EARTH GRAVITY", 62, 3);
+  text("BOUNCE", 170, 3);
+  text("ORBIT", 236, 3);
+  text("SPRING", 284, 3);
+  text("DRAG", 341, 3);
+  text("BOMB", 387, 3);
+  text("CHAOS", 434, 3);
 }//displayMode

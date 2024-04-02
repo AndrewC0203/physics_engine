@@ -90,6 +90,13 @@ class Orb {
     return dragForce;
   }//getDragForce
 
+  PVector getBombForce(int x, int y, int force) {
+    float dist = this.position.dist(new PVector(x, y));
+    PVector dir = PVector.sub(this.position, new PVector(x, y));
+    dir.normalize();
+    float forceMagnitude = force / (dist * dist);
+    return dir.mult(forceMagnitude);
+  }
 
   void yBounce() {
     if (position.y < size/2) {
