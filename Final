@@ -1,0 +1,44 @@
+# Project 01 For NeXT CS
+### Class Period: 4
+### Name0: Michelle Zhu
+### Name1: Andrew Choi
+---
+
+### New Forces Implemented
+Name & Describe the two new forces you created.
+Explosion (bomb) - The explosion force allows the user to create explosions at the mouse position, causing the orbs to scatter and move away from the explosion point. The Exploders class creates an explosion animation.
+Chaos (combined forces) - The chaos simulation combines the drag force, gravity, and the bomb force.
+---
+
+### Simulation Explanations
+Explain what each of your simulations do, and what should appear when running them.
+
+1. Orbit Simulation:
+    - Creates a central fixed orb, the "sun," and five orbiting orbs, each with random masses and positions.
+    - Initial velocity of each planet is determined by the gravitational force between the planet and the sun.
+    - The gravitational force between each planet and the sun is calculated and applied.
+2. Spring Simulation:
+    - Creates a chain of orbs connected by invisible springs.
+    - The spring forces are calculated using the "applySprings()" method.
+    - Orbs bounce off the screen boundaries and interact through spring forces.
+    - Clicking on an orb toggles it to be a fixed or moving orb.
+3. Drag Simulation:
+    - Demonstrates the effect of drag forces on orbs moving through different regions.
+    - The screen is divided into three regions: top (pink), middle (cyan), and bottom (green).
+    - Each region applies a different drag force to the orbs based on specified drag coefficients.
+    - Drag forces slow down the orbs, creating a realistic movement.
+4. Bomb Simulation:
+    - Allows the user to create explosions by clicking the mouse.
+    - The explosion applies forces to the orbs in the "bombies" ArrayList, causing them to scatter and move away from the explosion point.
+    - The visual explosion effect is handled by the "Exploders" class.
+5. Chaos Simulation:
+    - Combines elements from the orbit, drag, and collision simulations.
+    - Creates a central "sun" orb and five orbiting "planet" orbs.
+    - Planets experience a strong drag force when they come close to any of the four fixed points.
+    - Pressing = adds a black hole and pressing - removes a black hole.
+    - Press the mouse to create a bomb at (mouseX, mouseY), applying the bomb force to the surrounding planets.
+---
+
+### Changes
+What changed about your program after the design phase? Were any of these changes the result of the demo day?
+We made the sizes of the orbs in the orbit simulation random. We made three sections with three different drag forces, but we decided not to use up/down key to control the drag force of the top section. Pressing = adds a black hole and pressing - removes a black hole. Yes, some of these changes are the results of the demo day.
