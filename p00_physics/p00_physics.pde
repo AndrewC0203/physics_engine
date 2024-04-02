@@ -94,8 +94,8 @@ void setupOrbit() {
 void setupDrag() {
   for (int i = 0; i < Draggie.length; i++) {
     Draggie[i] = new Orb(100*(1+i), height/2, 50, 100);
-    Draggie[i].velocity.x = random(1, 5);
-    Draggie[i].velocity.y = random(1, 5);
+    Draggie[i].velocity.x = random(-2, 2);
+    Draggie[i].velocity.y = random(-2, 2);
   }
 }
 
