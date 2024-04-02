@@ -9,7 +9,7 @@ class OrbList {
   void addFront(OrbNode o) {
     o.next = front;
     front = o;
-    if(front.next != null) {
+    if (front.next != null) {
       front.next.previous = o;
     }
   }//addFront
@@ -21,8 +21,8 @@ class OrbList {
     for (int i = 0; i < n; i++) {
       int x = (i + 1)  * SPRING_LENGTH - SPRING_LENGTH / 2;
       int y = height / 2;
-      if(i % 9 == 0) {
-        addFront(new FixedOrb(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS)))); 
+      if (i % 9 == 0) {
+        addFront(new FixedOrb(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS))));
       } else {
         addFront(new OrbNode(x, y, int(random(MIN_SIZE, MAX_SIZE)), int(random(MIN_MASS, MAX_MASS))));
       }
@@ -31,10 +31,11 @@ class OrbList {
 
   void display() {
     OrbNode o = front;
-    while (o != null) {
-      o.display();
+    while (o.next.next != null) {
+      o.display(true);
       o = o.next;
     }
+    o.display(false);
   }//display
 
   void applySprings(int springLength, float springK) {
@@ -47,15 +48,15 @@ class OrbList {
 
   void applyGravity(Orb other, float gConstant) {
     OrbNode o = front;
-    while(o != null) {
+    while (o != null) {
       o.applyForce(o.getGravity(other, gConstant));
       o = o.next;
     }
   }//applySprings
-  
+
   void bounce() {
     OrbNode o = front;
-    while(o != null) {
+    while (o != null) {
       o.bounce();
       o = o.next;
     }
@@ -63,8 +64,8 @@ class OrbList {
 
   void run() {
     OrbNode o = front;
-    while(o != null) {
-      if(!o.OrbNode) {
+    while (o != null) {
+      if (!o.OrbNode) {
         o.acceleration.mult(0);
       } else {
         o.run();
@@ -74,7 +75,7 @@ class OrbList {
   }//applySprings
 
   void removeFront() {
-    if(front.next != null) {
+    if (front.next != null) {
       front.next.previous = null;
       front = front.next;
     }
@@ -82,9 +83,9 @@ class OrbList {
 
   OrbNode getSelected(int x, int y) {
     OrbNode o = front;
-    while(o != null) {
-      if(o.isSelected(x, y)) {
-        return o; 
+    while (o != null) {
+      if (o.isSelected(x, y)) {
+        return o;
       }
       o = o.next;
     }
@@ -93,13 +94,13 @@ class OrbList {
 
   void removeNode(OrbNode o) {
     OrbNode test = front;
-    if(test == o) {
-      removeFront(); 
+    if (test == o) {
+      removeFront();
     } else {
-      while(test != null) {
-        if(o == test) {
+      while (test != null) {
+        if (o == test) {
           o.previous.next = o.next;
-          if(o.next != null) {
+          if (o.next != null) {
             o.next.previous = o.previous;
           }
         }
@@ -107,13 +108,13 @@ class OrbList {
       }
     }
   }
-  
+
   void switchOrb(OrbNode swap) {
     OrbNode o = front;
-    while(o != null) {
-      if(o == swap) {
-         swap.OrbNode = !swap.OrbNode;
-         break;
+    while (o != null) {
+      if (o == swap) {
+        swap.OrbNode = !swap.OrbNode;
+        break;
       }
       o = o.next;
     }

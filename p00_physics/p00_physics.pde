@@ -289,6 +289,8 @@ void keyPressed() {
   }
   if (key == '2') {
     reset();
+    earthGravity = true;
+    bounce = true;
     spring = true;
   }
   if (key == '3') {

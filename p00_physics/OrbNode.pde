@@ -38,8 +38,8 @@ class OrbNode extends Orb {
     }//there's a previous
   }//applySprings
 
-  void display() {
-    if (next != null) {
+  void display(boolean line) {
+    if (next != null && line) {
       float d = this.position.dist(next.position);
       if (d < SPRING_LENGTH) {
         stroke(0, 255, 0);
